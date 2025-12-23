@@ -1,20 +1,31 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-// import Header from "./components/Header";
+import Header from "./components/Header";
 import LandingPage from "./components/LandingPage";
+import {createTheme, ThemeProvider} from "@mui/material/styles";
 
-import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
+
+const theme = createTheme({
+    palette: {
+        primary: {
+            main: "#111111",
+        }
+    },
+})
 
 function App() {
     return (
-        <BrowserRouter>
-            {/*<Header title="Medibuddy"/>*/}
+        <ThemeProvider theme={theme}>
+            <BrowserRouter>
+                <Header title="Medibuddy"/>
 
-            <Routes>
-                <Route path="/" element={<LandingPage/>}/>
-            </Routes>
-        </BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<LandingPage/>}/>
+                </Routes>
+            </BrowserRouter>
+        </ThemeProvider>
     );
 }
 
