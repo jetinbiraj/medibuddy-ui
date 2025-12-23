@@ -25,7 +25,7 @@ export default function Header(props) {
                             component="img"
                             src="/medibuddy-logo.png"
                             alt="MediBuddy"
-                            sx={{height: 80}}
+                            sx={{height: 75}}
                         />
                     </NavLink>
                 </Box>
