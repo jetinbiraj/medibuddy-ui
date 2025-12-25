@@ -1,6 +1,6 @@
 import React from 'react';
 import {NavLink} from 'react-router-dom';
-import {AppBar, Toolbar, Box} from "@mui/material";
+import {AppBar, Box, Stack, Link} from "@mui/material";
 
 export default function Header(props) {
 
@@ -12,14 +12,16 @@ export default function Header(props) {
             position="sticky"
             color="primary"
         >
-            <Toolbar >
-                <Box
-                    sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        flowGrow: 1,
-                    }}
-                >
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexGrow: 1,
+                    px: 10
+                }}
+            >
+
+                <Stack direction="row" spacing={3}>
                     <NavLink to="/">
                         <Box
                             component="img"
@@ -28,8 +30,38 @@ export default function Header(props) {
                             sx={{height: 75}}
                         />
                     </NavLink>
-                </Box>
-            </Toolbar>
+
+                    <Box
+                        sx={{
+                            flexGrow: 1,
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                        }}
+                    >
+
+                        <Stack direction="row" spacing={3}>
+                            <Link
+                                component={NavLink}
+                                to="/about"
+                                underline="none"
+                                color="white"
+                            >
+                                About Us
+                            </Link>
+
+                            <Link
+                                component={NavLink}
+                                to="/contact"
+                                underline="none"
+                                color="white"
+                            >
+                                Contact Us
+                            </Link>
+                        </Stack>
+                    </Box>
+                </Stack>
+            </Box>
         </AppBar>
     );
 }
