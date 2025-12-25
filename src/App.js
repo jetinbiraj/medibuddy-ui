@@ -1,12 +1,14 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import {createTheme, ThemeProvider} from "@mui/material/styles";
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import LandingPage from "./components/LandingPage";
-import {createTheme, ThemeProvider} from "@mui/material/styles";
-
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import About from "./components/About";
 
 const theme = createTheme({
     palette: {
@@ -24,6 +26,7 @@ function App() {
 
                 <Routes>
                     <Route path="/" element={<LandingPage/>}/>
+                    <Route path="/about" element={<About/>}/>
                 </Routes>
 
                 <Footer/>
