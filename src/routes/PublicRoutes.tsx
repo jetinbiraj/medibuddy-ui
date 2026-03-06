@@ -1,10 +1,11 @@
-import {Route, Routes} from "react-router-dom";
-import LandingPage from "../components/LandingPage.tsx";
+import {Routes} from "react-router-dom";
 
 export default function PublicRoutes() {
     return (
         <Routes>
-            <Route path="/" element={<LandingPage/>}/>
+            {/*<Route element={<MainLayout mode={mode} onToggleTheme={toggleTheme}/>}>*/}
+            {/*    <Route path="/" element={<LandingPage/>}/>*/}
+            {/*</Route>*/}
         </Routes>
     )
 }

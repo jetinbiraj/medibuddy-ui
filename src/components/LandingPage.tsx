@@ -41,12 +41,7 @@ export default function LandingPage() {
 
     return (
 
-        <Box
-            sx={{
-                inset: 0,
-                overflow: "hidden",
-            }}
-        >
+        <Box>
             <video
                 ref={videoRef}
                 muted
@@ -54,110 +49,21 @@ export default function LandingPage() {
                 playsInline
                 onEnded={handleEnded}
                 style={{
-                    position: "absolute",
-                    inset: 0,
                     width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    display: "block",
                 }}
             >
                 <source src={slide.video} type="video/mp4"/>
+
             </video>
+
             <Box
                 sx={{
-                    position: "absolute",
-                    inset: 0,
-                    backgroundColor: "rgba(0,0,0,0.45)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    position: "fixed",
                 }}
             >
-                <Stack
-                    width="100%"
-                    direction="row"
-                    spacing={3}
-                    alignItems="center"
-                    justifyContent="space-between"
-                    sx={{
-                        width: "100%",
-                        px: 10
-                    }}
-                >
-                    <IconButton onClick={handlePrev}>
-                        <ArrowBackIosNewRoundedIcon fontSize="large"/>
-                    </IconButton>
-
-                    <Stack
-                        spacing={3}
-                        alignItems="center"
-                        maxWidth={700}
-                        px={2}
-                    >
-                        <Typography
-                            variant="h4"
-                            color="white"
-                            fontWeight="bold"
-                        > {slide.title}
-                        </Typography>
-
-                        <Typography
-                            variant="h6"
-                            color="white"
-                            textAlign="center"
-                            fontWeight={300}
-                        >
-                            {slide.description}
-                        </Typography>
-
-                        <Stack
-                            direction="row"
-                            spacing={2}
-                        >
-                            <Button
-                                component={NavLink}
-                                to="/patient/sign-up"
-                                variant="outlined"
-                                size="large"
-                                sx={{
-                                    color: '#fff',
-                                    borderColor: '#fff',
-                                    '&:hover': {
-                                        color: '#fff',
-                                        borderColor: '#fff',
-                                        backgroundColor: 'rgba(255,255,255,0.12)'
-                                    }
-                                }}
-                            >
-                                Sign Up
-                            </Button>
-
-                            <Button
-                                component={NavLink}
-                                to="/login"
-                                variant="contained"
-                                size="large"
-                                sx={{
-                                    color: '#000000',
-                                    backgroundColor: '#ffffff',
-                                    '&:hover': {
-                                        color: '#ffffff',
-                                        backgroundColor: 'rgba(255,255,255,0.12)'
-                                    },
-                                }}
-                            >
-                                Login
-                            </Button>
-                        </Stack>
-                    </Stack>
-
-                    <IconButton onClick={handleNext}>
-                        <ArrowForwardIosRoundedIcon fontSize="large"/>
-                    </IconButton>
-
-                </Stack>
+                Hello
             </Box>
         </Box>
+
     )
 }
