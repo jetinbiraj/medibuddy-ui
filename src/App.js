@@ -10,6 +10,7 @@ import Footer from "./components/Footer";
 import LandingPage from "./components/LandingPage";
 import About from "./components/About";
 import Contact from "./components/Contact";
+import ForgotPassword from "./auth/ForgotPassword";
 
 const theme = createTheme({
     palette: {
@@ -23,15 +24,18 @@ function App() {
     return (
         <ThemeProvider theme={theme}>
             <BrowserRouter>
+
                 <Header/>
 
                 <Routes>
                     <Route path="/" element={<LandingPage/>}/>
                     <Route path="/about" element={<About/>}/>
                     <Route path="/contact" element={<Contact/>}/>
+                    <Route path="/forgot-password" element={<ForgotPassword/>}/>
                 </Routes>
 
                 <Footer/>
+
             </BrowserRouter>
         </ThemeProvider>
     );

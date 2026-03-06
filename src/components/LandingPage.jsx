@@ -127,5 +127,23 @@ export default function LandingPage() {
                 </Stack>
             </Box>
         </Box>
+
+
+    <Box>
+        <video
+            ref={videoRef}
+            muted
+            autoPlay
+            playsInline
+            onEnded={handleEnded}
+            style={{
+                width: "100%",
+            }}
+        >
+
+            <source src={slide.video} type="video/mp4"/>
+
+        </video>
+    </Box>
     );
 }
